@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sol Solar Solutions | Residential Solar Savings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="See if your home qualifies for premium solar and battery with Sol Solar Solutions. Lower your bill, protect against rate hikes, and add value to your home."
+  />
+
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-soft: #0c0c16;
+      --card: #12121f;
+      --card-soft: #181828;
+      --accent-gold: #f5c76b;
+      --accent-blue: #3bb0ff;
+      --accent-green: #3ecf8e;
+      --text-main: #f7f7ff;
+      --text-soft: #a0a0c0;
+      --border-subtle: #25253a;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 55px rgba(0, 0, 0, 0.7);
+      --transition: 0.22s ease-out;
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #19192a 0, #050509 52%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom,
+        rgba(5, 5, 12, 0.96),
+        rgba(5, 5, 12, 0.78),
+        transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff7cb, #f5c76b, #9b5b14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      color: #1a1204;
+      box-shadow: 0 0 18px rgba(245, 199, 107, 0.7);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--text-soft);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .nav-phone a {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .pill-live {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.02);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 10px;
+      color: #e6e6ff;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(62, 207, 142, 0.9);
+    }
+
+    main { flex: 1; }
+    section { padding: 32px 16px; }
+    .inner { max-width: var(--max-width); margin: 0 auto; }
+
+    .hero {
+      padding-top: 26px;
+      padding-bottom: 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #a9a9d0;
+      margin-bottom: 10px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-label .spark {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, #fff7cb, #f5c76b, #a45b11);
+      box-shadow: 0 0 16px rgba(245, 199, 107, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, var(--accent-gold), var(--accent-blue));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .hero-bullets {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #d0d0ff;
+    }
+
+    .hero-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .check {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--accent-green);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .hero-meta-row strong { color: var(--accent-gold); }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.02);
+      color: #cbcbf0;
+    }
+
+    .hero-phone {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    .hero-phone a {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .hero-phone .whatsapp-link {
+      color: #25d366;
+      font-weight: 600;
+    }
+
+    .form-card {
+      background: radial-gradient(circle at top, #25253a, #090914);
+      padding: 18px 18px 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 0, 0.08);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(245, 199, 107, 0.24), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(59, 176, 255, 0.3), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .form-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-title {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .form-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    label {
+      color: #d7d7ff;
+    }
+
+    input, select, textarea {
+      background: #080811;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+      font-size: 13px;
+      padding: 8px 9px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #6c6c92;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(245, 199, 107, 0.9);
+      background: #05050d;
+      box-shadow: 0 0 0 1px rgba(245, 199, 107, 0.4);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: linear-gradient(120deg, var(--accent-gold), var(--accent-blue));
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #181210;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 0 20px rgba(59, 176, 255, 0.55);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 0 26px rgba(59, 176, 255, 0.8);
+    }
+
+    .icon-arrow {
+      font-size: 15px;
+    }
+
+    .form-footnote {
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #8f8fb0;
+      margin-bottom: 6px;
+    }
+
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-title-row h2 {
+      font-size: 22px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      max-width: 420px;
+    }
+
+    @media (max-width: 760px) {
+      .section-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .benefits-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .benefit-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+      font-size: 13px;
+      color: var(--text-soft);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.8);
+      border-color: rgba(245, 199, 107, 0.5);
+      background: radial-gradient(circle at top, #202035, #090914);
+    }
+
+    .benefit-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #bfbff3;
+      margin-bottom: 4px;
+    }
+
+    .benefit-title {
+      font-size: 15px;
+      color: #f7f7ff;
+      margin-bottom: 4px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--card-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .step-number {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      color: #f7f7ff;
+      margin-bottom: 4px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .savings-card, .incentive-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .savings-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    .savings-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #8e8eb0;
+    }
+
+    .savings-value {
+      font-size: 15px;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      margin-top: 8px;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 72%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-blue), #7fffd4);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .faq-item {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .faq-q {
+      font-size: 14px;
+      color: #f7f7ff;
+      margin-bottom: 4px;
+    }
+
+    .faq-aside {
+      background: var(--card-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(245, 199, 107, 0.8);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      padding: 16px 16px 60px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at top, #141426, #050509);
+      font-size: 11px;
+      color: var(--text-soft);
+      position: relative;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Calendly section */
+    .calendly-section {
+      background: radial-gradient(circle at top, #101024, #050509);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .calendly-wrapper {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .calendly-frame {
+      width: 100%;
+      min-height: 640px;
+      border: none;
+      border-radius: 16px;
+      background: #050509;
+    }
+
+    @media (max-width: 640px) {
+      .calendly-frame {
+        min-height: 720px;
+      }
+    }
+
+    /* Floating WhatsApp button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      text-decoration: none;
+    }
+
+    .whatsapp-bubble {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #25d366;
+      color: #041707;
+      padding: 9px 12px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .whatsapp-bubble:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8);
+    }
+
+    .whatsapp-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #eafff1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .whatsapp-bubble span.label-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="brand-mark">SOL</div>
+          <div class="brand-text">
+            <div class="brand-name">Sol Solar Solutions LLC</div>
+            <div class="brand-tagline">Residential Solar & Storage</div>
+          </div>
+        </div>
+        <div class="nav-right">
+          <div class="pill-live">
+            <span class="pill-dot"></span>
+            Friendly Home Solar Review
+          </div>
+          <div class="nav-phone">
+            Call or text:
+            <a href="tel:+19495915731">+1 (949) 591-5731</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="inner hero-grid">
+          <div>
+            <div class="hero-label">
+              <span class="spark"></span>
+              Residential Solar • Southern California & Select Markets
+            </div>
+            <h1 class="hero-title">
+              Cut your power bill and protect your home with
+              <span class="highlight">premium solar & battery.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Sol Solar Solutions designs high-performance systems for real homeowners
+              who are tired of rate hikes, outages and surprise bills. Get a
+              <strong>relaxed, no-pressure solar savings estimate</strong> based on your roof,
+              your bill and your goals — just like you were talking to a trusted friend in the solar business.
+            </p>
+
+            <ul class="hero-bullets">
+              <li><span class="check">✓</span>No-pressure consult — real numbers, no gimmicks</li>
+              <li><span class="check">✓</span>Custom design for your home, not a cookie-cutter quote</li>
+              <li><span class="check">✓</span>Options for $0 down financing for qualified homeowners</li>
+              <li><span class="check">✓</span>Battery options to keep lights & A/C on during outages</li>
+            </ul>
+
+            <div class="hero-meta-row">
+              <span>Typical clients see <strong>30–60% bill reduction</strong> depending on usage and incentives.</span>
+              <span>We’ll walk you through everything in plain English and let you decide.</span>
+            </div>
+
+            <div class="hero-badges">
+              <span class="badge">Custom Residential Systems</span>
+              <span class="badge">Roof-First Design Approach</span>
+              <span class="badge">Solar • Battery • EV-Ready</span>
+            </div>
+
+            <div class="hero-phone">
+              Prefer a quick chat instead of forms?<br />
+              • Call or text:
+              <a href="tel:+19495915731">+1 (949) 591-5731</a><br />
+              • Or message us on
+              <a class="whatsapp-link" href="https://wa.me/19495915731?text=Hi%20I%E2%80%99m%20interested%20in%20a%20solar%20savings%20estimate" target="_blank" rel="noopener">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-inner">
+              <div class="form-title">See if your home qualifies for solar savings</div>
+              <div class="form-sub">
+                Enter a few details about your home. We’ll review your roof, bill and incentives,
+                then send a simple summary — no spam, no pressure, just friendly guidance.
+              </div>
+
+              <form onsubmit="handleHeroForm(event)">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="name">Full name</label>
+                    <input id="name" type="text" placeholder="First & last name" required />
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="tel" placeholder="Best number to reach you" required />
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" placeholder="you@example.com" required />
+                  </div>
+                  <div class="field">
+                    <label for="zipcode">ZIP / City</label>
+                    <input id="zipcode" type="text" placeholder="ZIP or City, State" required />
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="bill">Average electric bill</label>
+                    <select id="bill" required>
+                      <option value="">Select range</option>
+                      <option>$75–$150</option>
+                      <option>$150–$250</option>
+                      <option>$250–$350</option>
+                      <option>$350–$500</option>
+                      <option>$500+</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="timeline">When are you hoping to go solar?</label>
+                    <select id="timeline" required>
+                      <option value="">Select one</option>
+                      <option>ASAP (this month)</option>
+                      <option>Next 1–3 months</option>
+                      <option>3–6 months</option>
+                      <option>Just exploring / not sure yet</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="notes">Anything we should know about your home?</label>
+                  <textarea
+                    id="notes"
+                    placeholder="Example: size of home, pool, EV, high A/C use, working from home, etc."
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                  Get My Free Solar Savings Estimate
+                  <span class="icon-arrow">↗</span>
+                </button>
+
+                <div class="form-footnote">
+                  In a full build, this form can feed directly into your CRM, AI dialer or live transfer system so
+                  new leads are contacted within minutes during business hours.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits">
+        <div class="inner">
+          <div class="section-label">Why Homeowners Go Solar</div>
+          <div class="section-title-row">
+            <h2>Solar isn’t just about the environment — it’s about control.</h2>
+            <div class="section-sub">
+              Great landing pages focus on the
+              <strong>money, comfort and control</strong> homeowners gain — not just panels on a roof.
+              That’s exactly how we design and explain your options.
+            </div>
+          </div>
+
+          <div class="benefits-grid">
+            <article class="benefit-card">
+              <div class="benefit-label">Benefit #1</div>
+              <div class="benefit-title">Lower monthly power costs</div>
+              <p>
+                Instead of renting all your power from the utility, you generate your own. Many homeowners see
+                a large portion of their bill replaced with a more predictable solar payment.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-label">Benefit #2</div>
+              <div class="benefit-title">Protection from rate hikes</div>
+              <p>
+                Utilities keep raising rates. A properly designed solar system helps you
+                <strong>lock in a chunk of your energy cost</strong> so you’re less exposed to future increases.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-label">Benefit #3</div>
+              <div class="benefit-title">Backup & comfort during outages</div>
+              <p>
+                With battery storage, your solar system can keep essential circuits running
+                when the grid goes down — lights, Wi-Fi, fridge, key outlets, even A/C in many setups.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-label">Benefit #4</div>
+              <div class="benefit-title">Potential home value boost</div>
+              <p>
+                Owned solar can increase a home’s resale appeal in many markets,
+                especially when the system is newer and well-documented.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-label">Benefit #5</div>
+              <div class="benefit-title">Cleaner power for your family</div>
+              <p>
+                Solar reduces your dependence on fossil fuel generation and can significantly shrink your home’s
+                carbon footprint while still keeping life comfortable.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-label">Benefit #6</div>
+              <div class="benefit-title">More control, less stress</div>
+              <p>
+                When you understand your system and your expected savings, power bills stop being a guessing game.
+                We show you everything clearly before you decide.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="inner">
+          <div class="section-label">How It Works</div>
+          <div class="section-title-row">
+            <h2>3 steps from bill shock to a custom solar plan</h2>
+            <div class="section-sub">
+              High-converting solar pages keep the process simple: <strong>qualify</strong>, 
+              <strong>design</strong>, <strong>install</strong>. That’s how we keep things clear and friendly for you.
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-number">1</div>
+              <div class="step-title">Quick home & bill review</div>
+              <p>
+                We look at your address, roof, shade and average bill.
+                You can text a copy of your bill or upload it after the call.
+                We’ll quickly see if solar makes sense for your situation.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">2</div>
+              <div class="step-title">Custom solar design & savings estimate</div>
+              <p>
+                We design a system for your roof and usage, then walk you through a clear proposal:
+                expected production, estimated savings, payment options and warranties.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">3</div>
+              <div class="step-title">Permits, install & power-on</div>
+              <p>
+                If you move forward, we handle the details — paperwork, permits, utility approval and installation.
+                You get updates along the way and a system you understand and can be proud of.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="savings">
+        <div class="inner">
+          <div class="section-label">Savings & Incentives</div>
+          <div class="section-title-row">
+            <h2>Why now is still a strong time to look at solar</h2>
+            <div class="section-sub">
+              Between federal incentives and smart system design, many homeowners still see solid savings
+              over the life of their system when it’s done right.
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="savings-card">
+              <h3 style="font-size:15px; margin-bottom:4px;">Sample savings snapshot (for illustration only)</h3>
+              <p>
+                Every home is different, but here’s an example of what we often see for a high-usage household
+                once incentives and smart design are considered:
+              </p>
+
+              <div class="savings-row" style="margin-top:10px;">
+                <div>
+                  <div class="savings-label">Current average bill</div>
+                  <div class="savings-value">$320 / month</div>
+                </div>
+                <div>
+                  <div class="savings-label">Estimated solar payment</div>
+                  <div class="savings-value">$205 / month</div>
+                </div>
+              </div>
+
+              <div class="savings-row">
+                <div class="savings-label">Estimated first-year savings</div>
+                <div class="savings-value">≈ $1,300–$1,500</div>
+              </div>
+
+              <div class="bar-track">
+                <div class="bar-fill"></div>
+              </div>
+
+              <p style="font-size:11px; color:#8f8fb0; margin-top:8px;">
+                These are example figures only, not a guarantee. Your savings depend on your roof, usage, utility rates,
+                incentives and chosen financing. We’ll show you your own modeled numbers before you decide.
+              </p>
+            </div>
+
+            <div class="incentive-card">
+              <h3 style="font-size:15px; margin-bottom:4px;">Incentives & tax credits</h3>
+              <p>
+                In many areas, homeowners may qualify for:
+              </p>
+              <ul style="list-style:none; padding-left:0; margin-top:6px; font-size:13px;">
+                <li>• Federal tax credit (ITC) on a portion of the system cost, subject to current law and your tax situation</li>
+                <li>• Possible state or local incentives where available</li>
+                <li>• Utility programs or net metering arrangements in some markets</li>
+              </ul>
+              <p style="font-size:11px; color:#8f8fb0; margin-top:8px;">
+                We’re not tax advisors. We’ll point you to the current incentive info for your area and
+                encourage you to confirm details with your tax professional before making final decisions.
+              </p>
+
+              <button class="btn-ghost" onclick="scrollToTop()">
+                Scroll back to the top form
+                <span class="icon-arrow">↑</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendly booking section -->
+      <section class="calendly-section" id="booking">
+        <div class="inner">
+          <div class="section-label">Book a Friendly Call</div>
+          <div class="section-title-row">
+            <h2>Pick a time that works for you</h2>
+            <div class="section-sub">
+              If you’d rather skip the back-and-forth, you can grab a time on the calendar below.
+              We’ll walk through your bill, your goals and your options in a relaxed, no-pressure call.
+            </div>
+          </div>
+
+          <div class="calendly-wrapper">
+            <!-- Replace the src URL below with your real Calendly link when you're ready -->
+            <iframe
+              class="calendly-frame"
+              src="https://calendly.com/YOUR-CALENDLY-USERNAME/solar-consult"
+              title="Schedule a solar consultation with Sol Solar Solutions"
+            ></iframe>
+          </div>
+
+          <p style="font-size:11px; color:#8f8fb0; margin-top:8px;">
+            Tech note: when you’re ready, just swap the Calendly link above with your own (e.g.
+            <code>https://calendly.com/solsolarsolutions/15min</code>) and it will work live on Vercel.
+          </p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="inner">
+          <div class="section-label">Questions</div>
+          <div class="section-title-row">
+            <h2>Common homeowner questions about going solar</h2>
+            <div class="section-sub">
+              Great landing pages answer key objections right away — bill credits, roof condition, moving,
+              and whether they’re “locked in” forever. We’re happy to talk these through with you on the phone or WhatsApp.
+            </div>
+          </div>
+
+          <div class="faq-grid">
+            <div>
+              <div class="faq-item">
+                <div class="faq-q">“What if my roof isn’t new?”</div>
+                <p>
+                  We’ll look at your roof age and condition as part of the review. In some cases, it makes sense
+                  to address the roof first or pair solar with a roof project. We’ll be honest if the timing isn’t right.
+                </p>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q">“What happens to my bill after solar?”</div>
+                <p>
+                  You still stay connected to the grid. Typically you’ll see a smaller utility bill plus, if you finance,
+                  a solar payment. The goal is for the combined cost to be competitive now and stronger over time
+                  as utility rates rise.
+                </p>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q">“Do I need battery storage?”</div>
+                <p>
+                  Not every home needs a battery, but many homeowners choose one for outage protection
+                  and better control. We’ll show you both options so you can decide what’s worth it.
+                </p>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q">“What if I move?”</div>
+                <p>
+                  Many buyers like homes with well-documented solar. Depending on your setup, you might 
+                  transfer the system to the new buyer or pay it off at closing. We can review options
+                  if you expect to move in the next few years.
+                </p>
+              </div>
+            </div>
+
+            <aside class="faq-aside">
+              <div class="section-label" style="margin-bottom:4px;">Ready when you are</div>
+              <h3 style="font-size:16px; margin-bottom:4px;">Let’s see what solar looks like for your address.</h3>
+              <p>
+                The easiest next step is a quick, friendly review of your roof and bill.
+                We’ll put real numbers on the table and you decide if it’s a yes, a “not yet,” or a no.
+              </p>
+              <p style="margin-top:6px;">
+                Call or text:
+                <a href="tel:+19495915731" style="color:var(--accent-gold); font-weight:600;">
+                  +1 (949) 591-5731
+                </a><br />
+                WhatsApp:
+                <a href="https://wa.me/19495915731?text=Hi%20I%E2%80%99m%20interested%20in%20a%20solar%20savings%20estimate" target="_blank" rel="noopener" style="color:#25d366; font-weight:600;">
+                  message us on WhatsApp
+                </a><br />
+                Email:
+                <a href="mailto:solsolarsolutions@icloud.com" style="color:var(--accent-gold); font-weight:600;">
+                  solsolarsolutions@icloud.com
+                </a>
+              </p>
+              <button class="btn-ghost" onclick="scrollToTop()">
+                Back to form at top
+                <span class="icon-arrow">↑</span>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Sol Solar Solutions LLC. Residential solar & storage.</div>
+        <div class="footer-links">
+          <a href="#top">Top</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#how">How It Works</a>
+          <a href="#savings">Savings</a>
+          <a href="#booking">Book a Call</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating WhatsApp chat button -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/19495915731?text=Hi%20I%E2%80%99m%20interested%20in%20a%20solar%20savings%20estimate"
+    target="_blank"
+    rel="noopener"
+  >
+    <div class="whatsapp-bubble">
+      <div class="whatsapp-circle">💬</div>
+      <span class="label-text">Chat on WhatsApp</span>
+    </div>
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleHeroForm(e) {
+      e.preventDefault();
+      alert(
+        "In this demo, your form data isn’t actually sent anywhere yet.\n\nOn a live build, this button would send your lead details to a CRM, AI dialer, or live transfer system so someone from Sol Solar Solutions can call, text, or WhatsApp you quickly."
+      );
+    }
+  </script>
+</body>
+</html>
